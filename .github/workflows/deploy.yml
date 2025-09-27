@@ -1,0 +1,12 @@
+# 注意：此文件已废弃，EdgeOne Pages 自动部署替代了 GitHub Actions
+# 请使用 EdgeOne Pages 服务进行自动部署
+
+# EdgeOne Pages 部署方案：
+# 1. 在腾讯云控制台开通 EdgeOne Pages 服务
+# 2. 连接 GitHub 仓库
+# 3. 配置构建命令：python src/main.py
+# 4. 设置输出目录：./
+# 5. 配置环境变量：TONGYI_API_KEY 等
+# 6. 启用自动部署，每次推送代码时自动构建和部署
+
+# 如需手动部署，请使用 deploy.py 脚本

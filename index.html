@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>灵感引擎 - 每日治愈时刻</title>
+    <meta name="description" content="每日更新的治愈系灵感内容，温暖你的心灵">
+    <meta name="keywords" content="治愈,励志,正能量,每日灵感,温暖">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* 浮动粒子背景 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.8; }
+        }
+        
+        /* 主要内容区域 */
+        main {
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 卡片样式 */
+        .content-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .content-card:hover::before {
+            left: 100%;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* 图片样式 */
+        .content-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            filter: brightness(1.1) contrast(1.1);
+        }
+        
+        .content-card:hover .content-image {
+            transform: scale(1.05);
+            filter: brightness(1.2) contrast(1.2) saturate(1.1);
+        }
+        
+        /* 按钮动效 */
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-hover:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* 文字渐变效果 */
+        .gradient-text {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        /* 图标动画 */
+        .icon-bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        /* 加载动画 */
+        .loading-dots {
+            display: inline-block;
+        }
+        
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        
+        /* 响应式优化 */
+        @media (max-width: 768px) {
+            .content-card:hover {
+                transform: translateY(-4px) scale(1.01);
+            }
+            
+            .particle {
+                width: 2px;
+                height: 2px;
+            }
+        }
+        
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ff5252, #26c6da);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 浮动粒子背景 -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- 头部 -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl icon-bounce">✨</span>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">灵感引擎</h1>
+                        <p class="text-sm text-white/80">每日治愈时刻</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm text-white/70">今日更新</div>
+                    <div class="text-sm font-medium text-white" id="updateTime"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        <!-- 欢迎区域 -->
+        <section class="text-center mb-12">
+            <h2 class="text-5xl font-bold gradient-text mb-6">
+                今日灵感 ✨
+            </h2>
+            <p class="text-xl text-white/90 mb-8">
+                每天为你精选治愈系内容，温暖你的心灵
+            </p>
+            <div class="flex justify-center space-x-6 text-sm text-white/80">
+                <span class="px-4 py-2 bg-white/10 rounded-full backdrop-blur-sm">🌸 治愈系</span>
+                <span class="px-4 py-2 bg-white/10 rounded-full backdrop-blur-sm">🧠 冷知识</span>
+                <span class="px-4 py-2 bg-white/10 rounded-full backdrop-blur-sm">💪 励志</span>
+                <span class="px-4 py-2 bg-white/10 rounded-full backdrop-blur-sm">👤 用户投稿</span>
+            </div>
+        </section>
+
+        <!-- 内容卡片区域 -->
+        <section class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="contentContainer">
+            <!-- 内容将通过JavaScript动态生成 -->
+        </section>
+
+        <!-- 加载更多 -->
+        <div class="text-center mt-12">
+            <button onclick="refreshContent()" class="btn-hover bg-gradient-to-r from-pink-500 to-blue-500 text-white px-8 py-3 rounded-full hover:from-pink-600 hover:to-blue-600 transition-all duration-300 shadow-lg relative overflow-hidden">
+                <span class="relative z-10">🔄 刷新内容</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="bg-white/10 backdrop-blur-sm mt-16 border-t border-white/20">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+            <div class="text-center">
+                <div class="flex justify-center items-center space-x-2 mb-4">
+                    <span class="text-2xl icon-bounce">✨</span>
+                    <h3 class="text-xl font-bold gradient-text">灵感引擎</h3>
+                </div>
+                <p class="text-white/80 mb-4">每日更新治愈系内容，温暖你的心灵</p>
+                <div class="flex justify-center space-x-6 text-sm text-white/70">
+                    <a href="#" class="hover:text-white transition-colors">关于我们</a>
+                    <a href="#" class="hover:text-white transition-colors">联系方式</a>
+                    <a href="#" class="hover:text-white transition-colors">隐私政策</a>
+                </div>
+                <div class="mt-4 text-xs text-white/60">
+                    © 2024 灵感引擎 v1.0 | 最后更新: <span id="lastUpdate"></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 模拟内容数据（包含图片）
+        const contentData = [
+            {
+                id: "healing_1",
+                type: "治愈系短句",
+                text: "今天的阳光特别温暖，就像你的微笑一样治愈人心。",
+                category: "healing",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "knowledge_1", 
+                type: "冷知识科普",
+                text: "章鱼有三颗心脏，两颗负责给鳃供血，一颗负责给身体供血。",
+                category: "knowledge",
+                image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "motivation_1",
+                type: "励志名言", 
+                text: "成功的路上并不拥挤，因为坚持的人不多。",
+                category: "motivation",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "healing_2",
+                type: "治愈系短句",
+                text: "每一朵花都有它的花期，每个人都有自己的节奏。",
+                category: "healing",
+                image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&h=300&fit=crop&crop=center", 
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "knowledge_2",
+                type: "冷知识科普",
+                text: "蜜蜂的翅膀每分钟可以扇动200次，但它们飞行时发出的嗡嗡声是翅膀振动产生的。",
+                category: "knowledge",
+                image: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "motivation_2",
+                type: "励志名言",
+                text: "今天的努力，是幸运的伏笔。",
+                category: "motivation",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "healing_3",
+                type: "治愈系短句", 
+                text: "温柔对待这个世界，世界也会温柔对待你。",
+                category: "healing",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "user_1",
+                type: "用户投稿",
+                text: "今天的云很像一只棉花糖恐龙，治愈了一整天的疲惫。",
+                category: "user",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "knowledge_3",
+                type: "冷知识科普",
+                text: "人类的大脑在思考时会消耗身体总能量的20%。",
+                category: "knowledge",
+                image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop&crop=center", 
+                timestamp: new Date().toISOString()
+            },
+            {
+                id: "motivation_3",
+                type: "励志名言",
+                text: "只有拼出来的美丽，没有等出来的辉煌。",
+                category: "motivation",
+                image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop&crop=center",
+                timestamp: new Date().toISOString()
+            }
+        ];
+
+        // 获取类别图标
+        function getCategoryIcon(category) {
+            const icons = {
+                "healing": "🌸",
+                "knowledge": "🧠", 
+                "motivation": "💪",
+                "user": "👤"
+            };
+            return icons[category] || "✨";
+        }
+
+        // 生成内容卡片HTML
+        function generateContentCard(content) {
+            return `
+                <article class="content-card bg-white/10 rounded-2xl shadow-lg overflow-hidden group backdrop-blur-sm">
+                    <div class="p-4 border-b border-white/20">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-2xl">${getCategoryIcon(content.category)}</span>
+                                <span class="text-sm font-medium text-white/90">${content.type}</span>
+                            </div>
+                            <button class="like-btn opacity-0 group-hover:opacity-100 transition-opacity duration-200" onclick="toggleLike('${content.id}')">
+                                <span class="text-lg">🤍</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        ${content.image ? `
+                            <div class="mb-4">
+                                <img src="${content.image}" 
+                                     alt="${content.text.substring(0, 20)}..." 
+                                     class="content-image"
+                                     loading="lazy">
+                            </div>
+                        ` : ''}
+                        <div class="prose prose-sm max-w-none">
+                            <p class="text-white/90 leading-relaxed mb-4">${content.text}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/20">
+                            <div class="flex items-center space-x-4 text-sm text-white/70">
+                                <button class="hover:text-white transition-colors" onclick="shareContent('${content.text}')">
+                                    📤 分享
+                                </button>
+                                <button class="hover:text-white transition-colors" onclick="copyContent('${content.text}')">
+                                    📋 复制
+                                </button>
+                            </div>
+                            <div class="text-xs text-white/60">
+                                ${new Date(content.timestamp).toLocaleString('zh-CN', {month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'})}
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // 渲染内容
+        function renderContent() {
+            const container = document.getElementById('contentContainer');
+            container.innerHTML = contentData.map(generateContentCard).join('');
+        }
+
+        // 刷新内容
+        function refreshContent() {
+            // 模拟内容更新
+            const now = new Date();
+            document.getElementById('updateTime').textContent = now.toLocaleString('zh-CN', {month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'});
+            document.getElementById('lastUpdate').textContent = now.toLocaleString('zh-CN', {month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'});
+            
+            // 重新渲染内容
+            renderContent();
+            
+            // 显示刷新提示
+            showMessage('内容已刷新', 'success');
+        }
+
+        // 点赞功能
+        function toggleLike(contentId) {
+            const btn = document.querySelector(`[onclick="toggleLike('${contentId}')"]`);
+            const span = btn.querySelector('span');
+            
+            if (span.textContent === '🤍') {
+                span.textContent = '❤️';
+                btn.classList.add('liked');
+                showMessage('已点赞', 'success');
+            } else {
+                span.textContent = '🤍';
+                btn.classList.remove('liked');
+                showMessage('已取消点赞', 'info');
+            }
+        }
+
+        // 分享功能
+        function shareContent(text) {
+            if (navigator.share) {
+                navigator.share({
+                    title: '灵感分享',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                copyContent(text);
+                showMessage('已复制到剪贴板，可以分享给朋友', 'success');
+            }
+        }
+
+        // 复制功能
+        function copyContent(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showMessage('已复制到剪贴板', 'success');
+            }).catch(() => {
+                showMessage('复制失败', 'error');
+            });
+        }
+
+        // 显示消息提示
+        function showMessage(message, type = 'info') {
+            const messageEl = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-blue-500';
+            messageEl.className = `fixed top-20 right-4 ${bgColor} text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-all duration-300`;
+            messageEl.textContent = message;
+            
+            document.body.appendChild(messageEl);
+            
+            setTimeout(() => {
+                messageEl.style.animation = 'slide-out-right 0.3s ease-in';
+                setTimeout(() => {
+                    if (messageEl.parentNode) {
+                        messageEl.parentNode.removeChild(messageEl);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // 创建浮动粒子
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // API配置说明（已配置）
+        const API_CONFIG = {
+            // 通义千问API配置
+            TONGYI_API_KEY: 'sk-b4018b06f12b41d8b773475455b320cc',
+            TONGYI_BASE_URL: 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation',
+            
+            // 图片生成API配置  
+            CRAIYON_API_URL: 'https://api.craiyon.com/v3',
+            
+            // 百度统计API配置
+            BAIDU_ANALYTICS_ID: 'your_baidu_analytics_id',
+            
+            // 百度联盟广告配置
+            BAIDU_UNION_PID: 'your_baidu_union_pid',
+            
+            // Google配置（保留）
+            GOOGLE_ANALYTICS_ID: 'G-XXXXXXXXXX',
+            ADSENSE_CLIENT_ID: 'ca-pub-XXXXXXXXXX',
+            
+            // 网站配置
+            BASE_URL: 'https://your-domain.com',
+            SITE_NAME: '灵感引擎'
+        };
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            document.getElementById('updateTime').textContent = now.toLocaleString('zh-CN', {month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'});
+            document.getElementById('lastUpdate').textContent = now.toLocaleString('zh-CN', {month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'});
+            
+            // 创建粒子动画
+            createParticles();
+            
+            // 渲染内容
+            renderContent();
+            
+            console.log('✨ 灵感引擎已启动');
+            console.log('🔧 API配置位置：在 JavaScript 代码中的 API_CONFIG 对象');
+            console.log('📝 要配置真实API，请修改 API_CONFIG 对象中的值');
+        });
+    </script>
+</body>
+</html>
